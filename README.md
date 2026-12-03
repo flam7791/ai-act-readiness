@@ -109,7 +109,8 @@ All entries: [decision log](docs/product/04-decision-log.md).
 committee the evidence to scale, iterate or stop each pilot; this repository answers the
 regulatory question for the same portfolio. The use-case intake in
 [ai-engineering-framework](https://github.com/flam7791/ai-engineering-framework) scores sensitivity
-before anything is built.
+before anything is built. For a bank, [bank-agent-control-tower](https://github.com/flam7791/bank-agent-control-tower)
+adds model-risk tiers, DORA provider concentration and agent permissions to the same screening.
 
 ## How it was built
 
