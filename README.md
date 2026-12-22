@@ -59,6 +59,7 @@ ai-act-readiness report --portfolio data/sample/portfolio.json --evidence data/s
   --literacy data/sample/literacy.csv --as-of 2026-11-04 --out out
 # open out/readiness-2026-11-04.md
 pytest -q && python tools/trace.py
+python evals/run_eval.py        # 40 cases written from the Act
 ```
 
 ## How it works
@@ -79,16 +80,34 @@ flowchart LR
 
 | Proposed category | Rule (from the screening answers) |
 |---|---|
-| Prohibited | an Art. 5 practice, including emotion recognition at the workplace; overrides everything else |
-| High-risk | an Annex III use, unless a derogation applies; a derogation never applies to profiling |
+| Prohibited | an Art. 5 practice, including emotion recognition at work or in education and the two practices added in 2026; overrides everything else |
+| High-risk | an Annex III use, including any emotion recognition that is not prohibited, unless a derogation applies; a derogation never applies to profiling |
 | Not high-risk, Art. 6(3) claimed | an Annex III use where the owner claims a derogation ground and there is no profiling: counsel decides |
-| Transparency obligations | no Annex III use, but the system talks to people, generates content, publishes deep fakes or recognises emotions |
+| Transparency obligations | no Annex III use, but the system talks to people, generates content or publishes deep fakes |
 | Minimal risk | none of the above, every question answered |
-| Insufficient information | any question unanswered or any code unknown |
+| Insufficient information | any question unanswered, blank or unclear, or any code unknown |
 
 Status is red for a prohibited use or an obligation past its date without evidence, amber for open
 obligations, a derogation in review or missing answers, green when every applicable obligation has
 evidence with a reference.
+
+## Evaluation: the reading of the law, tested separately
+
+Tests written beside the code share its misreadings, so [40 cases](evals/cases.jsonl) were written
+from the Act, each with the provision it rests on, and the released version was scored on them
+before anything was fixed.
+
+| Version | Cases passed | Answers milder than the Act |
+|---|---|---|
+| [0.1.0](evals/results/v0.1.0.json) | 26 of 40 | 10 |
+| [0.2.0](evals/results/v0.2.0.json) | 40 of 40 | 0 |
+
+What v0.1.0 got wrong, with all 21 of its tests green: emotion recognition outside work and schools
+was classed as a transparency duty when it is high-risk (Annex III, point 1(c)); a blank or unclear
+answer counted as "no", against the tool's own first rule; public bodies were not told they need a
+fundamental rights impact assessment; and the two prohibitions applicable since 2 December 2026 were
+missing. The 0.2.0 score is a regression result on the cases it was fixed against, not an estimate
+of accuracy on new ones: the next cases should come from counsel.
 
 ## Design decisions
 
@@ -116,12 +135,14 @@ adds model-risk tiers, DORA provider concentration and agent permissions to the 
 
 Context first (a [build spec](docs/build-spec.md) and the discovery), then the loop the user
 follows (screen, classify, gather evidence, decide), then acceptance criteria written before code,
-then the build, then tests as evaluation: 21 tests, every one tied to a story, all twelve
-[evaluation cases](evals/EVALS.md) must-pass and run on every push. The pilot operating model is
+then the build, then the tests: 26 of them, every one tied to a story. The
+[evaluation](evals/EVALS.md) runs beside them on every push. The pilot operating model is
 in [OPERATIONS.md](OPERATIONS.md); designed for a pilot, operated so far as a prototype on
 synthetic data.
 
 ## Limitations
+
+Intended use, failure modes and oversight are in the [system card](SYSTEM_CARD.md).
 
 - The rules are a reading of the amended Act for screening a portfolio; they are not a substitute
   for counsel, and the Commission's guidelines on high-risk classification (due 2027) may change

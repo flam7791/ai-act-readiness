@@ -19,6 +19,8 @@ MINIMAL = "minimal risk"
 INSUFFICIENT = "insufficient information"
 
 ROLES = {"provider", "deployer", "provider_and_deployer"}
+EMOTION = {"none", "workplace", "education", "other"}
+YES_NO = ["profiling", "interacts_with_people", "generates_synthetic_content", "deepfake_published"]
 SCREENING_FIELDS = [
     "role", "prohibited_practice", "annex_iii_area", "profiling",
     "interacts_with_people", "generates_synthetic_content", "deepfake_published",
@@ -48,6 +50,23 @@ class Classification:
     legal_review: bool = False
 
 
+def _unanswered(uc: dict) -> list[str]:
+    """Questions with no usable answer. A blank or a word where a yes or no belongs is not a "no".
+
+    prohibited_practice and annex_iii_area may be null: null there is the answer "none".
+    """
+    out = [f for f in SCREENING_FIELDS if f not in uc]
+    if "role" in uc and uc["role"] not in ROLES:
+        out.append("role (must be provider, deployer or provider_and_deployer)")
+    out += [f"{f} (must be true or false)" for f in YES_NO if f in uc and not isinstance(uc[f], bool)]
+    if "emotion_recognition" in uc and uc["emotion_recognition"] not in EMOTION:
+        out.append("emotion_recognition (must be none, workplace, education or other)")
+    # Optional question, but a blank or unclear answer to it is still not a "no".
+    if "public_service_deployer" in uc and not isinstance(uc["public_service_deployer"], bool):
+        out.append("public_service_deployer (must be true or false)")
+    return out
+
+
 def _role_matches(ob_role: str, uc_role: str) -> bool:
     if ob_role == "any":
         return True
@@ -58,9 +77,7 @@ def classify(uc: dict, rules: dict | None = None) -> Classification:
     rules = rules or load_rules()
     uid = uc.get("id", "?")
 
-    missing = [f for f in SCREENING_FIELDS if f not in uc]
-    if uc.get("role") is not None and uc.get("role") not in ROLES:
-        missing.append("role (must be provider, deployer or provider_and_deployer)")
+    missing = _unanswered(uc)
     if missing:
         return Classification(uid, INSUFFICIENT, [f"Screening incomplete: {', '.join(missing)}. "
                                                   "No category is proposed until every question is answered."],
@@ -73,6 +90,10 @@ def classify(uc: dict, rules: dict | None = None) -> Classification:
 
     practice = uc["prohibited_practice"]
     area = uc["annex_iii_area"]
+    emotion = uc["emotion_recognition"]
+    if emotion == "other" and not area:
+        # Emotion recognition that is not prohibited is itself an Annex III use, point 1(c).
+        area = "1c_emotion_recognition"
     if practice:
         ref = rules["prohibited_practices"].get(practice)
         if ref is None:
@@ -105,9 +126,16 @@ def classify(uc: dict, rules: dict | None = None) -> Classification:
             reasons.append(f"Use falls under {ref}.")
         if category == HIGH_RISK:
             tags.add("high_risk")
-            if area in rules["fria_areas"] and role != "provider":
-                tags.add("high_risk_fria")
-                reasons.append("As a deployer under point 5(b) or 5(c), it needs a fundamental rights impact assessment before use (Art. 27).")
+            if role != "provider" and area != "2_critical_infrastructure":
+                if area in rules["fria_areas"]:
+                    tags.add("high_risk_fria")
+                    reasons.append("As a deployer under point 5(a), 5(b) or 5(c), it needs a fundamental rights impact assessment before use (Art. 27).")
+                elif uc.get("public_service_deployer"):
+                    tags.add("high_risk_fria")
+                    reasons.append("As a public body or a private provider of public services, the deployer needs a fundamental rights impact assessment before use (Art. 27).")
+                elif "public_service_deployer" not in uc:
+                    reasons.append("If the deployer is a public body or provides public services, a fundamental rights impact assessment is also needed (Art. 27); "
+                                   "the screening does not say.")
             if area.startswith("4"):
                 tags.add("high_risk_workplace")
     else:
@@ -118,10 +146,11 @@ def classify(uc: dict, rules: dict | None = None) -> Classification:
                            "high-risk under the AI Act (data-protection rules still apply).")
 
     if category != PROHIBITED:
-        emo = uc["emotion_recognition"]
-        if emo == "workplace":
+        if emotion in ("workplace", "education"):
             category, tags = PROHIBITED, {"prohibited"}
-            reasons = [f"Emotion recognition at the workplace is prohibited "
+            legal_review = False
+            place = "at the workplace" if emotion == "workplace" else "in education institutions"
+            reasons = [f"Emotion recognition {place} is prohibited "
                        f"({rules['prohibited_practices']['emotion_recognition_workplace_or_education']}), "
                        "unless for medical or safety reasons, which the screening does not record."]
         else:
@@ -134,11 +163,11 @@ def classify(uc: dict, rules: dict | None = None) -> Classification:
             if uc["generates_synthetic_content"] and role == "deployer":
                 reasons.append("Machine-readable marking (Art. 50(2)) is the provider's duty; as a deployer, "
                                "check that the vendor provides it.")
-            if emo == "other":
+            if emotion == "other":
                 tags.add("emotion_recognition_permitted")
-                reasons.append("The system recognises emotions outside the workplace and education.")
+                reasons.append("The system recognises emotions outside the workplace and education, so people exposed to it must be told.")
             if category == MINIMAL and tags & {"interacts_with_people", "generates_synthetic_content",
-                                               "deepfake_published", "emotion_recognition_permitted"}:
+                                               "deepfake_published"}:
                 category = TRANSPARENCY
 
     in_service = uc.get("in_service_since")
@@ -147,6 +176,8 @@ def classify(uc: dict, rules: dict | None = None) -> Classification:
         if ob["applies_to"] not in tags or not _role_matches(ob["role"], role):
             continue
         due, ref = ob["due"], ob["ref"]
+        if ob["id"] == "PROHIB" and practice in rules["prohibited_practice_dates"]:
+            due = rules["prohibited_practice_dates"][practice]
         alt = ob.get("due_if_in_service_before")
         if alt and in_service and in_service < alt["date"]:
             due, ref = alt["due"], f"{ref}; {alt['ref']}"

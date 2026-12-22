@@ -1,6 +1,6 @@
 # Legal basis used by the rules
 
-Basis: Regulation (EU) 2024/1689 (AI Act) as amended by Regulation (EU) 2026/1744 (Digital Omnibus on AI, in force 27 July 2026). Dates checked 2026-11-04.
+Basis: Regulation (EU) 2024/1689 (AI Act) as amended by Regulation (EU) 2026/1744 (Digital Omnibus on AI, in force 27 July 2026). Dates checked 2026-12-22 (first check 2026-11-04).
 
 > Dates and article references are a reading of the consolidated text for a portfolio screening tool. They are not legal advice; confirm against EUR-Lex and with legal counsel.
 
@@ -12,6 +12,7 @@ Basis: Regulation (EU) 2024/1689 (AI Act) as amended by Regulation (EU) 2026/174
 | 2 August 2025 | General-purpose AI model obligations; penalties | Art. 113 |
 | 2 August 2026 | General application, including Art. 50 transparency duties | Art. 113 |
 | 2 December 2026 | Art. 50(2) marking for generative systems already in service before 2 August 2026 | Art. 111(4) as amended by Regulation (EU) 2026/1744 |
+| 2 December 2026 | Two added prohibitions: non-consensual intimate material and child sexual abuse material (Art. 5(1)(ba) and (bb)) | Art. 113 as amended by Regulation (EU) 2026/1744 |
 | 2 December 2027 | High-risk requirements for Annex III uses (Chapter III, Sections 1-3), moved from 2 August 2026 | Regulation (EU) 2026/1744 |
 | 2 August 2028 | High-risk requirements for Annex I products, moved from 2 August 2027 (not modelled in v0.1) | Regulation (EU) 2026/1744 |
 
@@ -23,8 +24,17 @@ The 2026 amendment also softened Art. 4: providers and deployers "take measures 
   conformity assessment (Art. 43) and post-market monitoring (Art. 72), is dated 2 December 2027,
   on the reading that these duties bite on Annex III systems once the high-risk rules apply.
 - The Art. 6(4) assessment and Art. 49(2) registration for a derogation claim carry the same date.
-- The two prohibitions added by the 2026 amendment (applicable from 2 December 2026) are not yet
-  screening codes; none of the sample use cases is near them.
+- The two prohibitions added by the 2026 amendment also reach a provider whose system was not meant
+  to produce such material but can foreseeably and reproducibly do so without adequate safeguards
+  (Art. 5(1a)). The screening records one code per practice; whether safeguards are adequate is a
+  question for counsel. The Commission's guidance on both was still a draft on 22 December 2026.
+- Emotion recognition that is not prohibited is treated as high-risk under Annex III, point 1(c),
+  with the Art. 50(3) duty on top. The medical and safety exception to the prohibition in Art.
+  5(1)(f) is not modelled.
+- A fundamental rights impact assessment (Art. 27) is attached to deployers under points 5(a), 5(b)
+  and 5(c), and to any other Annex III use except point 2 when the deployer is a public body or
+  provides public services (`public_service_deployer`). Point 5(a) is included on the reading that
+  its deployers act for a public authority.
 
 ## Screening codes
 
@@ -38,7 +48,10 @@ The 2026 amendment also softened Art. 4: providers and deployers "take measures 
 | `emotion_recognition_workplace_or_education` | prohibited practice | Art. 5(1)(f) |
 | `biometric_categorisation_sensitive` | prohibited practice | Art. 5(1)(g) |
 | `realtime_remote_biometric_identification_public` | prohibited practice | Art. 5(1)(h) |
+| `non_consensual_intimate_material` | prohibited practice, from 2 December 2026 | Art. 5(1)(ba) |
+| `child_sexual_abuse_material` | prohibited practice, from 2 December 2026 | Art. 5(1)(bb) |
 | `1_biometrics` | Annex III use | Annex III, point 1 |
+| `1c_emotion_recognition` | Annex III use; set by the tool when `emotion_recognition` is `other` | Annex III, point 1(c) |
 | `2_critical_infrastructure` | Annex III use | Annex III, point 2 |
 | `3_education` | Annex III use | Annex III, point 3 |
 | `4a_recruitment_selection` | Annex III use | Annex III, point 4(a) |
@@ -56,7 +69,7 @@ The 2026 amendment also softened Art. 4: providers and deployers "take measures 
 
 | Id | Obligation | Reference | Applies when | Role | Due |
 |---|---|---|---|---|---|
-| PROHIB | Stop or redesign: prohibited practice | Art. 5 | `prohibited` | any | 2025-02-02 |
+| PROHIB | Stop or redesign: prohibited practice | Art. 5 | `prohibited` | any | 2025-02-02; 2026-12-02 for the two practices added in 2026 |
 | HR-RISK | Risk management system | Art. 9 | `high_risk` | provider | 2027-12-02 |
 | HR-DATA | Data and data governance | Art. 10 | `high_risk` | provider | 2027-12-02 |
 | HR-DOC | Technical documentation | Art. 11, Annex IV | `high_risk` | provider | 2027-12-02 |
@@ -86,3 +99,6 @@ The 2026 amendment also softened Art. 4: providers and deployers "take measures 
 - Regulation (EU) 2024/1689 (AI Act), Official Journal, 12 July 2024.
 - Regulation (EU) 2026/1744 amending Regulation (EU) 2024/1689 (Digital Omnibus on AI), Official Journal, 24 July 2026; in force 27 July 2026.
 - Secondary summaries of the amended timeline (Future of Privacy Forum; ActuIA), read 4 November 2026. Confirm against EUR-Lex before relying on any date.
+- Second check, 22 December 2026, from secondary sources (European Parliament legislative train,
+  William Fry, Cuatrecasas, Modulos): the application dates above, the two added prohibitions, and
+  emotion recognition as high-risk or prohibited. The articles were not re-read on EUR-Lex.

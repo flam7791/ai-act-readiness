@@ -1,6 +1,6 @@
 {
   "basis": "Regulation (EU) 2024/1689 (AI Act) as amended by Regulation (EU) 2026/1744 (Digital Omnibus on AI, in force 27 July 2026)",
-  "checked": "2026-11-04",
+  "checked": "2026-12-22",
   "note": "Dates and article references are a reading of the consolidated text for a portfolio screening tool. They are not legal advice; confirm against EUR-Lex and with legal counsel.",
   "prohibited_practices": {
     "manipulative_techniques": "Art. 5(1)(a)",
@@ -10,10 +10,17 @@
     "untargeted_facial_scraping": "Art. 5(1)(e)",
     "emotion_recognition_workplace_or_education": "Art. 5(1)(f)",
     "biometric_categorisation_sensitive": "Art. 5(1)(g)",
-    "realtime_remote_biometric_identification_public": "Art. 5(1)(h)"
+    "realtime_remote_biometric_identification_public": "Art. 5(1)(h)",
+    "non_consensual_intimate_material": "Art. 5(1)(ba)",
+    "child_sexual_abuse_material": "Art. 5(1)(bb)"
+  },
+  "prohibited_practice_dates": {
+    "non_consensual_intimate_material": "2026-12-02",
+    "child_sexual_abuse_material": "2026-12-02"
   },
   "annex_iii_areas": {
     "1_biometrics": "Annex III, point 1",
+    "1c_emotion_recognition": "Annex III, point 1(c)",
     "2_critical_infrastructure": "Annex III, point 2",
     "3_education": "Annex III, point 3",
     "4a_recruitment_selection": "Annex III, point 4(a)",
@@ -23,7 +30,7 @@
     "5c_life_health_insurance_pricing": "Annex III, point 5(c)",
     "5d_emergency_dispatch": "Annex III, point 5(d)"
   },
-  "fria_areas": ["5b_creditworthiness", "5c_life_health_insurance_pricing"],
+  "fria_areas": ["5a_public_benefits", "5b_creditworthiness", "5c_life_health_insurance_pricing"],
   "derogation_grounds": {
     "narrow_procedural_task": "Art. 6(3)(a)",
     "improves_completed_human_activity": "Art. 6(3)(b)",

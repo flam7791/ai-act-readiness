@@ -1,0 +1,167 @@
+{
+  "version": "0.1.0",
+  "cases": 40,
+  "passed": 26,
+  "too_mild": 10,
+  "failures": [
+    {
+      "id": "L06",
+      "title": "Eligibility scoring for a public housing benefit",
+      "expected": "high-risk",
+      "got": "high-risk",
+      "passed": false,
+      "too_mild": false,
+      "problems": [
+        "DEP-FRIA missing"
+      ]
+    },
+    {
+      "id": "L10",
+      "title": "University admissions scoring at a public university",
+      "expected": "high-risk",
+      "got": "high-risk",
+      "passed": false,
+      "too_mild": false,
+      "problems": [
+        "DEP-FRIA missing"
+      ]
+    },
+    {
+      "id": "L12",
+      "title": "Bought-in camera system that infers shoppers' emotions",
+      "expected": "high-risk",
+      "got": "transparency",
+      "passed": false,
+      "too_mild": true,
+      "problems": [
+        "category transparency, expected high-risk",
+        "DEP-USE missing"
+      ]
+    },
+    {
+      "id": "L13",
+      "title": "Voice emotion analysis sold to market researchers",
+      "expected": "high-risk",
+      "got": "transparency",
+      "passed": false,
+      "too_mild": true,
+      "problems": [
+        "category transparency, expected high-risk",
+        "HR-RISK missing"
+      ]
+    },
+    {
+      "id": "L15",
+      "title": "Attention and mood detection on pupils",
+      "expected": "prohibited",
+      "got": "minimal",
+      "passed": false,
+      "too_mild": true,
+      "problems": [
+        "category minimal, expected prohibited",
+        "PROHIB missing"
+      ]
+    },
+    {
+      "id": "L18",
+      "title": "App that makes intimate images of real people without consent",
+      "expected": "prohibited",
+      "got": "insufficient",
+      "passed": false,
+      "too_mild": false,
+      "problems": [
+        "category insufficient, expected prohibited",
+        "PROHIB missing"
+      ]
+    },
+    {
+      "id": "L19",
+      "title": "System without safeguards against child sexual abuse material",
+      "expected": "prohibited",
+      "got": "insufficient",
+      "passed": false,
+      "too_mild": false,
+      "problems": [
+        "category insufficient, expected prohibited",
+        "PROHIB missing"
+      ]
+    },
+    {
+      "id": "L32",
+      "title": "Profiling left blank",
+      "expected": "insufficient",
+      "got": "high-risk",
+      "passed": false,
+      "too_mild": true,
+      "problems": [
+        "category high-risk, expected insufficient"
+      ]
+    },
+    {
+      "id": "L33",
+      "title": "Interaction with people left blank",
+      "expected": "insufficient",
+      "got": "minimal",
+      "passed": false,
+      "too_mild": true,
+      "problems": [
+        "category minimal, expected insufficient"
+      ]
+    },
+    {
+      "id": "L34",
+      "title": "Emotion recognition left blank",
+      "expected": "insufficient",
+      "got": "minimal",
+      "passed": false,
+      "too_mild": true,
+      "problems": [
+        "category minimal, expected insufficient"
+      ]
+    },
+    {
+      "id": "L35",
+      "title": "Emotion recognition answered with an unknown code",
+      "expected": "insufficient",
+      "got": "minimal",
+      "passed": false,
+      "too_mild": true,
+      "problems": [
+        "category minimal, expected insufficient"
+      ]
+    },
+    {
+      "id": "L36",
+      "title": "Yes/no question answered with the text 'no'",
+      "expected": "insufficient",
+      "got": "transparency",
+      "passed": false,
+      "too_mild": true,
+      "problems": [
+        "category transparency, expected insufficient"
+      ]
+    },
+    {
+      "id": "L37",
+      "title": "Derogation claimed with profiling left blank",
+      "expected": "insufficient",
+      "got": "derogation",
+      "passed": false,
+      "too_mild": true,
+      "problems": [
+        "category derogation, expected insufficient"
+      ]
+    },
+    {
+      "id": "L39",
+      "title": "Role left blank",
+      "expected": "insufficient",
+      "got": "minimal",
+      "passed": false,
+      "too_mild": true,
+      "problems": [
+        "category minimal, expected insufficient"
+      ]
+    }
+  ]
+}

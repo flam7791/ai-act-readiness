@@ -1,6 +1,6 @@
 # AI Act readiness: Northwind Assurance (fictional)
 
-As of 2026-11-04. Rules: Regulation (EU) 2024/1689 (AI Act) as amended by Regulation (EU) 2026/1744 (Digital Omnibus on AI, in force 27 July 2026); dates checked 2026-11-04.
+As of 2026-11-04. Rules: Regulation (EU) 2024/1689 (AI Act) as amended by Regulation (EU) 2026/1744 (Digital Omnibus on AI, in force 27 July 2026); dates checked 2026-12-22.
 
 > Classification proposals for legal review, not legal advice. Every line below shows the screening answers and articles it rests on, so it can be challenged.
 
@@ -54,7 +54,7 @@ Since the 2026 amendment, Art. 4 asks providers and deployers to take measures s
 Scores applicants for life and health cover and proposes a premium band; underwriters confirm.
 
 - Use falls under Annex III, point 5(c).
-- As a deployer under point 5(b) or 5(c), it needs a fundamental rights impact assessment before use (Art. 27).
+- As a deployer under point 5(a), 5(b) or 5(c), it needs a fundamental rights impact assessment before use (Art. 27).
 
 **Next:** Fund and plan 12 open obligations, first due 2027-12-02.
 
@@ -121,6 +121,7 @@ Infers agents' emotional state from call audio to target coaching.
 A vendor tool that ranks graduate applications before recruiter review.
 
 - Use falls under Annex III, point 4(a).
+- If the deployer is a public body or provides public services, a fundamental rights impact assessment is also needed (Art. 27); the screening does not say.
 
 **Next:** Fund and plan 4 open obligations, first due 2027-12-02.
 
@@ -155,7 +156,7 @@ Checks tariff tables for format and range errors before actuaries set health pri
 Adjusts health premiums from customer behaviour data; the owner argues it only prepares the actuary's decision.
 
 - Use falls under Annex III, point 5(c). The Art. 6(3) derogation claimed ('preparatory_task') cannot apply because the system profiles natural persons (Art. 6(3), last subparagraph).
-- As a deployer under point 5(b) or 5(c), it needs a fundamental rights impact assessment before use (Art. 27).
+- As a deployer under point 5(a), 5(b) or 5(c), it needs a fundamental rights impact assessment before use (Art. 27).
 
 **Next:** Fund and plan 15 open obligations, first due 2027-12-02.
 

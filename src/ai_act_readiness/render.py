@@ -23,8 +23,11 @@ def decisions(p: Portfolio) -> list[str]:
     out = []
     prohib = [u for u in ucs if u.classification.category == PROHIBITED]
     if prohib:
-        out.append("**Stop or redesign** " + ", ".join(f"{u.uc['id']} ({u.uc['name']})" for u in prohib)
-                   + ": the screening matches a prohibited practice, applicable since 2 February 2025.")
+        for due in sorted({o.due for u in prohib for o in u.obligations}):
+            group = [u for u in prohib if any(o.due == due for o in u.obligations)]
+            when = "since" if due <= p.as_of else "from"
+            out.append("**Stop or redesign** " + ", ".join(f"{u.uc['id']} ({u.uc['name']})" for u in group)
+                       + f": the screening matches a prohibited practice, applicable {when} {due.day} {due:%B %Y}.")
     overdue = [(u, [o for o in u.obligations if o.overdue]) for u in ucs if u.classification.category != PROHIBITED]
     overdue = [(u, os) for u, os in overdue if os]
     if overdue:

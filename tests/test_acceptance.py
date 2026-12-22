@@ -63,6 +63,16 @@ def test_US01_unknown_codes_and_roles_are_not_guessed():
     assert classify(uc(role="owner")).category == INSUFFICIENT
 
 
+def test_US01_a_blank_or_unclear_answer_is_not_a_no():
+    for field in ("profiling", "interacts_with_people", "generates_synthetic_content", "deepfake_published",
+                  "emotion_recognition", "role"):
+        c = classify(uc(**{field: None}))
+        assert c.category == INSUFFICIENT and any(field in m for m in c.missing), field
+    assert classify(uc(interacts_with_people="no")).category == INSUFFICIENT
+    assert classify(uc(emotion_recognition="customers")).category == INSUFFICIENT
+    assert classify(uc(public_service_deployer=None)).category == INSUFFICIENT
+
+
 # US-02 ------------------------------------------------------------------------------------------
 def test_US02_workplace_emotion_recognition_is_prohibited():
     c = classify(uc(emotion_recognition="workplace", interacts_with_people=True))
@@ -74,6 +84,23 @@ def test_US02_workplace_emotion_recognition_is_prohibited():
 def test_US02_declared_prohibited_practice_wins_over_annex_iii():
     c = classify(uc(prohibited_practice="social_scoring", annex_iii_area="5b_creditworthiness"))
     assert c.category == PROHIBITED and ids(c) == {"PROHIB"}
+
+
+def test_US02_emotion_recognition_in_education_is_prohibited():
+    c = classify(uc(emotion_recognition="education"))
+    assert c.category == PROHIBITED and ids(c) == {"PROHIB"}
+
+
+def test_US02_prohibitions_added_in_2026_carry_their_own_date(tmp_path):
+    c = classify(uc(prohibited_practice="non_consensual_intimate_material"))
+    assert c.category == PROHIBITED and c.obligations[0].due == date(2026, 12, 2)
+    old = uc(id="T2", prohibited_practice="social_scoring")
+    new = uc(id="T3", prohibited_practice="child_sexual_abuse_material")
+    files = write(tmp_path, [old, new], [])
+    before = " ".join(decisions(build(*files, date(2026, 11, 4))))
+    assert "T2 (Test): the screening matches a prohibited practice, applicable since 2 February 2025" in before
+    assert "T3 (Test): the screening matches a prohibited practice, applicable from 2 December 2026" in before
+    assert "since 2 December 2026" in " ".join(decisions(build(*files, date(2026, 12, 22))))
 
 
 # US-03 ------------------------------------------------------------------------------------------
@@ -88,6 +115,22 @@ def test_US03_recruitment_is_high_risk_without_fria_but_with_worker_information(
     c = classify(uc(annex_iii_area="4a_recruitment_selection", role="deployer", profiling=True))
     assert c.category == HIGH_RISK
     assert "DEP-FRIA" not in ids(c) and "DEP-WORKERS" in ids(c)
+
+
+def test_US03_permitted_emotion_recognition_is_high_risk_not_only_transparency():
+    c = classify(uc(role="deployer", emotion_recognition="other"))
+    assert c.category == HIGH_RISK and {"DEP-USE", "TR-EMOTION"} <= ids(c)
+    assert any("Annex III, point 1(c)" in r for r in c.reasons)
+
+
+def test_US03_public_service_deployers_need_a_fria_except_for_critical_infrastructure():
+    school = dict(role="deployer", annex_iii_area="3_education")
+    assert "DEP-FRIA" in ids(classify(uc(**school, public_service_deployer=True)))
+    assert "DEP-FRIA" not in ids(classify(uc(**school, public_service_deployer=False)))
+    unknown = classify(uc(**school))
+    assert "DEP-FRIA" not in ids(unknown) and any("the screening does not say" in r for r in unknown.reasons)
+    grid = classify(uc(role="deployer", annex_iii_area="2_critical_infrastructure", public_service_deployer=True))
+    assert "DEP-FRIA" not in ids(grid)
 
 
 # US-04 ------------------------------------------------------------------------------------------
