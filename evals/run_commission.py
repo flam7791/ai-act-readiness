@@ -20,8 +20,7 @@ HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE.parent / "src"))
 
 from ai_act_readiness import __version__  # noqa: E402
-from ai_act_readiness.classify import (DEROGATION, HIGH_RISK, INSUFFICIENT, MINIMAL, PROHIBITED,  # noqa: E402
-                                       TRANSPARENCY, classify)
+from ai_act_readiness.classify import DEROGATION, HIGH_RISK, INSUFFICIENT, MINIMAL, PROHIBITED, TRANSPARENCY, classify  # noqa: E402
 
 # "outside" is the Commission's word for "not this high-risk use"; transparency duties may still apply.
 VERDICT = {PROHIBITED: "prohibited", HIGH_RISK: "high-risk", DEROGATION: "exempt",

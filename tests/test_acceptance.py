@@ -9,10 +9,17 @@ import json
 from datetime import date
 from pathlib import Path
 
-import pytest
-
-from ai_act_readiness.classify import (DEROGATION, HIGH_RISK, INSUFFICIENT, MINIMAL, PROHIBITED, SCREENING_FIELDS,
-                                       TRANSPARENCY, classify, load_rules)
+from ai_act_readiness.classify import (
+    DEROGATION,
+    HIGH_RISK,
+    INSUFFICIENT,
+    MINIMAL,
+    PROHIBITED,
+    SCREENING_FIELDS,
+    TRANSPARENCY,
+    classify,
+    load_rules,
+)
 from ai_act_readiness.cli import main
 from ai_act_readiness.readiness import AMBER, GREEN, RED, build
 from ai_act_readiness.render import as_json, decisions, markdown

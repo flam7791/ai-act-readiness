@@ -7,8 +7,7 @@ from dataclasses import dataclass, field
 from datetime import date
 from pathlib import Path
 
-from .classify import (DEROGATION, HIGH_RISK, INSUFFICIENT, MINIMAL, PROHIBITED, TRANSPARENCY,
-                       Classification, classify, load_rules)
+from .classify import DEROGATION, HIGH_RISK, INSUFFICIENT, MINIMAL, PROHIBITED, TRANSPARENCY, Classification, classify, load_rules
 
 EVIDENCE_STATES = {"done", "partial", "missing"}
 RED, AMBER, GREEN = "red", "amber", "green"
