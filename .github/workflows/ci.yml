@@ -19,6 +19,8 @@ jobs:
         run: python tools/trace.py
       - name: Evaluation gate - 40 cases written from the Act
         run: python evals/run_eval.py
+      - name: Evaluation gate - the Commission's examples, answered from the documentation
+        run: python evals/run_commission.py
       - name: Engineering standards (ai-engineering-framework)
         run: |
           pip install "git+https://github.com/flam7791/ai-engineering-framework@v0.3.0"

@@ -96,6 +96,9 @@ The 2026 amendment also softened Art. 4: providers and deployers "take measures 
 
 ## Sources checked
 
+- Third check, 23 December 2026, for the [screening guide](screening-guide.md) only: Commission guidelines on
+  prohibited practices (4 February 2025) and draft guidelines on high-risk classification (19 May 2026).
+  No rule changed.
 - Regulation (EU) 2024/1689 (AI Act), Official Journal, 12 July 2024.
 - Regulation (EU) 2026/1744 amending Regulation (EU) 2024/1689 (Digital Omnibus on AI), Official Journal, 24 July 2026; in force 27 July 2026.
 - Secondary summaries of the amended timeline (Future of Privacy Forum; ActuIA), read 4 November 2026. Confirm against EUR-Lex before relying on any date.

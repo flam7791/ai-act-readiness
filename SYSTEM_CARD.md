@@ -35,7 +35,9 @@ The portfolio is synthetic. Real use needs a register of use cases, not personal
 ## Evaluation
 
 40 cases written from the Act, a gate in CI: 40 of 40 for v0.2.0, a regression result on the cases
-it was fixed against. 26 tests cover the product stories. See [evals/EVALS.md](evals/EVALS.md).
+it was fixed against. 27 tests cover the product stories. A reader using the
+screening guide agreed with the Commission on 63 of 66 of its own examples (50 without the guide);
+the reader was a model, not a person. See [evals/EVALS.md](evals/EVALS.md).
 
 ## Human oversight
 

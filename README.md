@@ -5,7 +5,7 @@
 **An AI Act readiness pack for an executive committee: which AI uses to stop, which obligations
 are already late, what the high-risk programme needs, and where AI literacy falls short.**
 
-> **Resumen en español.** Un informe de preparación para el Reglamento de IA de la UE dirigido al comité de dirección de una aseguradora: qué usos de la IA hay que detener, qué obligaciones ya están vencidas, qué exige el programa de alto riesgo y dónde falta formación. Cada clasificación muestra las respuestas y los artículos en que se apoya, para que los servicios jurídicos puedan revisarla. Se evalúa con 40 casos redactados a partir del Reglamento; la primera versión superó 26, y ese resultado está publicado junto a la corrección. Son propuestas, no asesoramiento jurídico.
+> **Resumen en español.** Un informe de preparación para el Reglamento de IA de la UE dirigido al comité de dirección de una aseguradora: qué usos de la IA hay que detener, qué obligaciones ya están vencidas, qué exige el programa de alto riesgo y dónde falta formación. Cada clasificación muestra las respuestas y los artículos en que se apoya, para que los servicios jurídicos puedan revisarla. Se evalúa con 40 casos redactados a partir del Reglamento; la primera versión superó 26, y ese resultado está publicado junto a la corrección. También se contrasta con 66 ejemplos de las directrices de la Comisión: con la guía para responder al cuestionario, coincide en 63. Son propuestas, no asesoramiento jurídico.
 
 ![Decisions for the executive committee and the AI portfolio of the sample insurer](docs/img/example-output.png)
 
@@ -30,6 +30,7 @@ articles each proposal rests on, so counsel can check it.
 | What exactly is built, and not built? | [PRD](docs/product/02-prd.md): goal, non-goals, requirements, status rules, success metrics, risks |
 | Where does it go next, and when do we stop? | [Roadmap and pilot](docs/product/03-roadmap-and-pilot.md): two committee cycles, decision rules fixed before launch |
 | Which choices could be questioned? | [Decision log](docs/product/04-decision-log.md): proposals not verdicts, derogations to counsel, literacy target as policy, never "compliant" |
+| How does an owner answer the questions? | [Screening guide](docs/screening-guide.md): each question in plain language, what falls inside and what does not |
 | Which articles and dates? | [Legal basis](docs/legal-basis.md): every rule with its article, role and application date, as amended in 2026 |
 | What does a team get on day one? | [Team brief](docs/team/team-brief.md) with RACI, [backlog](docs/team/backlog.csv), [working agreement](docs/team/working-agreement.md), PR template |
 | Is "done" real? | [Traceability](docs/team/traceability.md): every Done story is proved by a named test, and CI fails otherwise |
@@ -66,6 +67,7 @@ ai-act-readiness report --portfolio data/sample/portfolio.json --evidence data/s
 # open out/readiness-2026-11-04.md
 pytest -q && python tools/trace.py
 python evals/run_eval.py        # 40 cases written from the Act
+python evals/run_commission.py  # 66 of the Commission's own examples
 ```
 
 ## How it works
@@ -113,7 +115,25 @@ was classed as a transparency duty when it is high-risk (Annex III, point 1(c));
 answer counted as "no", against the tool's own first rule; public bodies were not told they need a
 fundamental rights impact assessment; and the two prohibitions applicable since 2 December 2026 were
 missing. The 0.2.0 score is a regression result on the cases it was fixed against, not an estimate
-of accuracy on new ones: the next cases should come from counsel.
+of accuracy on new ones.
+
+### The Commission's own examples, answered by someone else
+
+The tool classifies answers, so a person who misreads a question gets a wrong category from a
+correct rule. The Commission's guidelines describe hundreds of systems and say how each is
+classified. [66 of them](evals/commission/cases.jsonl), retold in other words, went to a reader (a
+model) who saw the documentation but not the verdicts.
+
+| Reader | Documentation | All 66 | Milder than the Commission | 24 cases fixed before the guide was written |
+|---|---|---|---|---|
+| small model | v0.2.0 | 50 | 10 | 16 |
+| small model | v0.2.0 plus the [screening guide](docs/screening-guide.md) | **63** | **1** | **22** |
+
+Most misses had one cause: a tool that only helps with hiring or grading was answered as "not in this
+area", when the Commission treats it as inside the area and exempt, which still calls for a written
+assessment and registration by the provider. Nothing in the documentation said so. A strong model got 41 of the first
+42 without the guide, so the guide matters most to the reader who knows the Act least. One run each,
+no human readers yet, and the high-risk guidelines are a draft ([method and limits](evals/EVALS.md)).
 
 ## Design decisions
 
@@ -151,7 +171,7 @@ synthetic data.
 Intended use, failure modes and oversight are in the [system card](SYSTEM_CARD.md).
 
 - The rules are a reading of the amended Act for screening a portfolio; they are not a substitute
-  for counsel, and the Commission's guidelines on high-risk classification (due 2027) may change
+  for counsel, and the Commission's guidelines on high-risk classification (draft of 19 May 2026, final version announced for the end of 2026) may change
   how the Art. 6(3) grounds are read.
 - General-purpose AI model provider duties and the Annex I product route are out of scope (US-14).
 - Discovery is assumption-led; no interviews were run for this portfolio version.

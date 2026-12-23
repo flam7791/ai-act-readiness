@@ -11,8 +11,8 @@ from pathlib import Path
 
 import pytest
 
-from ai_act_readiness.classify import (DEROGATION, HIGH_RISK, INSUFFICIENT, MINIMAL, PROHIBITED, TRANSPARENCY,
-                                       classify)
+from ai_act_readiness.classify import (DEROGATION, HIGH_RISK, INSUFFICIENT, MINIMAL, PROHIBITED, SCREENING_FIELDS,
+                                       TRANSPARENCY, classify, load_rules)
 from ai_act_readiness.cli import main
 from ai_act_readiness.readiness import AMBER, GREEN, RED, build
 from ai_act_readiness.render import as_json, decisions, markdown
@@ -252,7 +252,7 @@ def test_US11_sample_portfolio_shows_every_category_and_status():
     port = build(SAMPLE / "portfolio.json", SAMPLE / "evidence.csv", SAMPLE / "literacy.csv", AS_OF)
     cats = {u.uc["id"]: u.classification.category for u in port.use_cases}
     assert cats == {"UC01": HIGH_RISK, "UC02": MINIMAL, "UC03": MINIMAL, "UC04": TRANSPARENCY,
-                    "UC05": PROHIBITED, "UC06": HIGH_RISK, "UC07": MINIMAL, "UC08": DEROGATION,
+                    "UC05": PROHIBITED, "UC06": HIGH_RISK, "UC07": TRANSPARENCY, "UC08": DEROGATION,
                     "UC09": HIGH_RISK, "UC10": TRANSPARENCY, "UC11": INSUFFICIENT}
     assert {u.rag for u in port.use_cases} == {RED, AMBER, GREEN}
     assert len(port.data_issues) == 2
@@ -260,3 +260,12 @@ def test_US11_sample_portfolio_shows_every_category_and_status():
     md = markdown(port, "Northwind Assurance (fictional)")
     assert "UC09" in md and "cannot apply" in md
     assert json.loads(as_json(port, "x"))["literacy"]
+
+
+def test_US16_guide_explains_every_code_and_is_linked():
+    root = SAMPLE.parent.parent
+    guide = (root / "docs" / "screening-guide.md").read_text(encoding="utf-8")
+    rules = load_rules()
+    codes = [*rules["prohibited_practices"], *rules["annex_iii_areas"], *rules["derogation_grounds"], *SCREENING_FIELDS]
+    assert [c for c in codes if f"`{c}`" not in guide] == []
+    assert "docs/screening-guide.md" in (root / "README.md").read_text(encoding="utf-8")

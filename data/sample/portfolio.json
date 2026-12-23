@@ -42,7 +42,7 @@
      "purpose": "A licensed general-purpose assistant for drafting and summarising, used by office staff.",
      "role": "deployer", "stage": "live", "in_service_since": "2025-10-01", "gpai_based": true,
      "prohibited_practice": null, "annex_iii_area": null, "profiling": false,
-     "interacts_with_people": false, "generates_synthetic_content": false, "deepfake_published": false, "emotion_recognition": "none"},
+     "interacts_with_people": true, "generates_synthetic_content": true, "deepfake_published": false, "emotion_recognition": "none"},
 
     {"id": "UC08", "name": "Health tariff data-quality checker", "business_unit": "Pricing", "owner_role": "Pricing Actuary",
      "purpose": "Checks tariff tables for format and range errors before actuaries set health prices; makes no decision about any person.",

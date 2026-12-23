@@ -1,5 +1,14 @@
 # Changelog
 
+## v0.3.0 - 2026-12-23
+
+The rules are unchanged: the same answers give the same categories as v0.2.0.
+
+- **Added:** a [screening guide](docs/screening-guide.md) that explains each question in plain language, with what falls inside and outside each area (US-16). It follows the Commission's guidelines, one of them still a draft.
+- **Added:** 66 of the Commission's own examples as an evaluation, answered by readers who had not seen the verdicts. Agreement rose from 50 to 63 with the guide, and answers milder than the Commission's fell from 10 to 1. The recorded answers are a gate in CI.
+- **Fixed:** the sample's staff assistant (UC07) was answered as not talking to people and not generating text. It does both, so it is now under transparency obligations, with none falling on the deployer.
+- **Fixed:** the README and the discovery said the Commission's high-risk guidelines were due in 2027. A draft was published on 19 May 2026 and the final version was announced for the end of 2026.
+
 ## v0.2.0 - 2026-12-22
 
 Classifications change for some inputs: re-run any portfolio screened with v0.1.0.

@@ -15,7 +15,7 @@ As of 2026-11-04. Rules: Regulation (EU) 2024/1689 (AI Act) as amended by Regula
 
 ## Portfolio at a glance
 
-11 use cases: 1 prohibited, 3 high-risk, 1 not high-risk (Art. 6(3) claimed, legal review), 2 transparency obligations, 3 minimal risk, 1 insufficient information. Status: 2 red, 5 amber, 4 green.
+11 use cases: 1 prohibited, 3 high-risk, 1 not high-risk (Art. 6(3) claimed, legal review), 3 transparency obligations, 2 minimal risk, 1 insufficient information. Status: 2 red, 5 amber, 4 green.
 
 | Use case | Unit | Role | Proposed category | Status | Open obligations | Next due |
 |---|---|---|---|---|---|---|
@@ -28,7 +28,7 @@ As of 2026-11-04. Rules: Regulation (EU) 2024/1689 (AI Act) as amended by Regula
 | UC11 Broker email summariser | Commercial Lines | deployer | insufficient information | AMBER | 0 of 0 | - |
 | UC02 Motor claims triage | Claims | provider and deployer | minimal risk | GREEN | 0 of 0 | - |
 | UC03 Claims fraud signals | Claims | provider and deployer | minimal risk | GREEN | 0 of 0 | - |
-| UC07 Staff productivity assistant | Group IT | deployer | minimal risk | GREEN | 0 of 0 | - |
+| UC07 Staff productivity assistant | Group IT | deployer | transparency obligations | GREEN | 0 of 0 | - |
 | UC10 Campaign image generation | Marketing | deployer | transparency obligations | GREEN | 0 of 1 | - |
 
 ## AI literacy (Art. 4)
@@ -132,11 +132,14 @@ A vendor tool that ranks graduate applications before recruiter review.
 | DEP-WORKERS Inform workers' representatives and affected workers | Art. 26(7) | 2027-12-02 | missing | 393 |
 | DEP-PERSONS Inform people subject to decisions; explanation on request | Art. 26(11), 86 | 2027-12-02 | missing | 393 |
 
-### UC07 Staff productivity assistant: minimal risk (GREEN)
+### UC07 Staff productivity assistant: transparency obligations (GREEN)
 
 A licensed general-purpose assistant for drafting and summarising, used by office staff.
 
 - No prohibited practice and no Annex III use in the screening answers.
+- The system interacts directly with people.
+- The system generates synthetic content.
+- Machine-readable marking (Art. 50(2)) is the provider's duty; as a deployer, check that the vendor provides it.
 
 ### UC08 Health tariff data-quality checker: not high-risk (Art. 6(3) claimed, legal review) (AMBER)
 

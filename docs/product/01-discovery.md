@@ -41,7 +41,7 @@ the evidence that each one is met, and the date by which it must be.
 
 - Whether counsel will accept a tool's proposal as a starting point or insist on writing every
   classification themselves. The design assumes the former and makes every reason visible.
-- How the Commission's guidelines on high-risk classification (due 2027) will read the Art. 6(3)
+- How the Commission's guidelines on high-risk classification (draft of 19 May 2026, final version announced for the end of 2026) will read the Art. 6(3)
   grounds. The rules file is versioned so the portfolio can be re-run when they land (US-15).
 - Whether literacy completion data can be pulled by role group from the learning platform, or only
   as a company-wide figure.
