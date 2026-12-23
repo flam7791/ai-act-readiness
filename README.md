@@ -5,6 +5,12 @@
 **An AI Act readiness pack for an executive committee: which AI uses to stop, which obligations
 are already late, what the high-risk programme needs, and where AI literacy falls short.**
 
+> **Resumen en español.** Un informe de preparación para el Reglamento de IA de la UE dirigido al comité de dirección de una aseguradora: qué usos de la IA hay que detener, qué obligaciones ya están vencidas, qué exige el programa de alto riesgo y dónde falta formación. Cada clasificación muestra las respuestas y los artículos en que se apoya, para que los servicios jurídicos puedan revisarla. Se evalúa con 40 casos redactados a partir del Reglamento; la primera versión superó 26, y ese resultado está publicado junto a la corrección. Son propuestas, no asesoramiento jurídico.
+
+![Decisions for the executive committee and the AI portfolio of the sample insurer](docs/img/example-output.png)
+
+*Rendered from the committed [sample pack](docs/sample-report.md), synthetic data.*
+
 An insurer's AI portfolio runs from underwriting scores to a staff assistant. The AI Act applies
 in stages: prohibitions and AI literacy since February 2025, transparency duties since August
 2026, and high-risk requirements for Annex III uses from December 2027, after the 2026
