@@ -1,0 +1,415 @@
+{
+  "organisation": "Northwind Group (fictional bank and insurer)",
+  "as_of": "2026-11-30",
+  "basis": "Regulation (EU) 2024/1689 (AI Act) as amended by Regulation (EU) 2026/1744 (Digital Omnibus on AI, in force 27 July 2026)",
+  "decisions": [
+    "**Stop or redesign** UC03 (Contact-centre voice coaching): the screening matches a prohibited practice, applicable since 2 February 2025.",
+    "**Close overdue obligations now:** UC08 TR-INTERACT (Art. 50(1)), TR-MARKING (Art. 50(2)).",
+    "**Fund the high-risk programme:** 2 systems, 14 of 19 obligations open, first due 2 December 2027 (12 months left).",
+    "**AI literacy:** 1 role group below the 80% internal target, including staff who operate high-risk systems (Recruiters and hiring managers 37%)."
+  ],
+  "use_cases": [
+    {
+      "id": "UC01",
+      "name": "Customer email drafting",
+      "category": "transparency obligations",
+      "status": "green",
+      "legal_review": false,
+      "reasons": [
+        "No prohibited practice and no Annex III use in the screening answers.",
+        "The system interacts directly with people.",
+        "The system generates synthetic content."
+      ],
+      "missing": [],
+      "actions": [],
+      "obligations": [
+        {
+          "id": "TR-INTERACT",
+          "ref": "Art. 50(1)",
+          "due": "2026-08-02",
+          "evidence": "done",
+          "days_left": -120,
+          "overdue": false
+        },
+        {
+          "id": "TR-MARKING",
+          "ref": "Art. 50(2)",
+          "due": "2026-08-02",
+          "evidence": "done",
+          "days_left": -120,
+          "overdue": false
+        }
+      ]
+    },
+    {
+      "id": "UC02",
+      "name": "Claims file summariser",
+      "category": "transparency obligations",
+      "status": "green",
+      "legal_review": false,
+      "reasons": [
+        "No prohibited practice and no Annex III use in the screening answers.",
+        "The system interacts directly with people.",
+        "The system generates synthetic content."
+      ],
+      "missing": [],
+      "actions": [],
+      "obligations": [
+        {
+          "id": "TR-INTERACT",
+          "ref": "Art. 50(1)",
+          "due": "2026-08-02",
+          "evidence": "done",
+          "days_left": -120,
+          "overdue": false
+        },
+        {
+          "id": "TR-MARKING",
+          "ref": "Art. 50(2)",
+          "due": "2026-08-02",
+          "evidence": "done",
+          "days_left": -120,
+          "overdue": false
+        }
+      ]
+    },
+    {
+      "id": "UC03",
+      "name": "Contact-centre voice coaching",
+      "category": "prohibited",
+      "status": "red",
+      "legal_review": false,
+      "reasons": [
+        "Emotion recognition at the workplace is prohibited (Art. 5(1)(f)), unless for medical or safety reasons, which the screening does not record."
+      ],
+      "missing": [],
+      "actions": [
+        "Stop the use, or redesign it so the prohibited element is removed; record the decision."
+      ],
+      "obligations": [
+        {
+          "id": "PROHIB",
+          "ref": "Art. 5",
+          "due": "2025-02-02",
+          "evidence": "missing",
+          "days_left": -666,
+          "overdue": true
+        }
+      ]
+    },
+    {
+      "id": "UC04",
+      "name": "Service-desk assistant",
+      "category": "transparency obligations",
+      "status": "green",
+      "legal_review": false,
+      "reasons": [
+        "No prohibited practice and no Annex III use in the screening answers.",
+        "The system interacts directly with people.",
+        "The system generates synthetic content."
+      ],
+      "missing": [],
+      "actions": [],
+      "obligations": [
+        {
+          "id": "TR-INTERACT",
+          "ref": "Art. 50(1)",
+          "due": "2026-08-02",
+          "evidence": "done",
+          "days_left": -120,
+          "overdue": false
+        },
+        {
+          "id": "TR-MARKING",
+          "ref": "Art. 50(2); Art. 111(4)",
+          "due": "2026-12-02",
+          "evidence": "done",
+          "days_left": 2,
+          "overdue": false
+        }
+      ]
+    },
+    {
+      "id": "UC05",
+      "name": "CV screening",
+      "category": "high-risk",
+      "status": "amber",
+      "legal_review": false,
+      "reasons": [
+        "Use falls under Annex III, point 4(a)."
+      ],
+      "missing": [],
+      "actions": [
+        "Fund and plan 4 open obligations, first due 2027-12-02."
+      ],
+      "obligations": [
+        {
+          "id": "DEP-USE",
+          "ref": "Art. 26(1)-(2)",
+          "due": "2027-12-02",
+          "evidence": "missing",
+          "days_left": 367,
+          "overdue": false
+        },
+        {
+          "id": "DEP-MONITOR",
+          "ref": "Art. 26(5)-(6)",
+          "due": "2027-12-02",
+          "evidence": "missing",
+          "days_left": 367,
+          "overdue": false
+        },
+        {
+          "id": "DEP-WORKERS",
+          "ref": "Art. 26(7)",
+          "due": "2027-12-02",
+          "evidence": "missing",
+          "days_left": 367,
+          "overdue": false
+        },
+        {
+          "id": "DEP-PERSONS",
+          "ref": "Art. 26(11), 86",
+          "due": "2027-12-02",
+          "evidence": "missing",
+          "days_left": 367,
+          "overdue": false
+        }
+      ]
+    },
+    {
+      "id": "UC06",
+      "name": "Payments investigation agent",
+      "category": "transparency obligations",
+      "status": "green",
+      "legal_review": false,
+      "reasons": [
+        "No prohibited practice and no Annex III use in the screening answers.",
+        "The system interacts directly with people.",
+        "The system generates synthetic content."
+      ],
+      "missing": [],
+      "actions": [],
+      "obligations": [
+        {
+          "id": "TR-INTERACT",
+          "ref": "Art. 50(1)",
+          "due": "2026-08-02",
+          "evidence": "done",
+          "days_left": -120,
+          "overdue": false
+        },
+        {
+          "id": "TR-MARKING",
+          "ref": "Art. 50(2)",
+          "due": "2026-08-02",
+          "evidence": "done",
+          "days_left": -120,
+          "overdue": false
+        }
+      ]
+    },
+    {
+      "id": "UC07",
+      "name": "Life underwriting score",
+      "category": "high-risk",
+      "status": "amber",
+      "legal_review": false,
+      "reasons": [
+        "Use falls under Annex III, point 5(c).",
+        "As a deployer under point 5(a), 5(b) or 5(c), it needs a fundamental rights impact assessment before use (Art. 27)."
+      ],
+      "missing": [],
+      "actions": [
+        "Fund and plan 10 open obligations, first due 2027-12-02."
+      ],
+      "obligations": [
+        {
+          "id": "HR-RISK",
+          "ref": "Art. 9",
+          "due": "2027-12-02",
+          "evidence": "missing",
+          "days_left": 367,
+          "overdue": false
+        },
+        {
+          "id": "HR-DATA",
+          "ref": "Art. 10",
+          "due": "2027-12-02",
+          "evidence": "missing",
+          "days_left": 367,
+          "overdue": false
+        },
+        {
+          "id": "HR-DOC",
+          "ref": "Art. 11, Annex IV",
+          "due": "2027-12-02",
+          "evidence": "done",
+          "days_left": 367,
+          "overdue": false
+        },
+        {
+          "id": "HR-LOG",
+          "ref": "Art. 12",
+          "due": "2027-12-02",
+          "evidence": "done",
+          "days_left": 367,
+          "overdue": false
+        },
+        {
+          "id": "HR-INFO",
+          "ref": "Art. 13",
+          "due": "2027-12-02",
+          "evidence": "missing",
+          "days_left": 367,
+          "overdue": false
+        },
+        {
+          "id": "HR-OVERSIGHT",
+          "ref": "Art. 14",
+          "due": "2027-12-02",
+          "evidence": "done",
+          "days_left": 367,
+          "overdue": false
+        },
+        {
+          "id": "HR-ROBUST",
+          "ref": "Art. 15",
+          "due": "2027-12-02",
+          "evidence": "missing",
+          "days_left": 367,
+          "overdue": false
+        },
+        {
+          "id": "HR-QMS",
+          "ref": "Art. 17",
+          "due": "2027-12-02",
+          "evidence": "missing",
+          "days_left": 367,
+          "overdue": false
+        },
+        {
+          "id": "HR-CONFORMITY",
+          "ref": "Art. 43, 47",
+          "due": "2027-12-02",
+          "evidence": "missing",
+          "days_left": 367,
+          "overdue": false
+        },
+        {
+          "id": "HR-REGISTER",
+          "ref": "Art. 49(1)",
+          "due": "2027-12-02",
+          "evidence": "missing",
+          "days_left": 367,
+          "overdue": false
+        },
+        {
+          "id": "HR-PMM",
+          "ref": "Art. 72",
+          "due": "2027-12-02",
+          "evidence": "missing",
+          "days_left": 367,
+          "overdue": false
+        },
+        {
+          "id": "DEP-USE",
+          "ref": "Art. 26(1)-(2)",
+          "due": "2027-12-02",
+          "evidence": "done",
+          "days_left": 367,
+          "overdue": false
+        },
+        {
+          "id": "DEP-MONITOR",
+          "ref": "Art. 26(5)-(6)",
+          "due": "2027-12-02",
+          "evidence": "done",
+          "days_left": 367,
+          "overdue": false
+        },
+        {
+          "id": "DEP-PERSONS",
+          "ref": "Art. 26(11), 86",
+          "due": "2027-12-02",
+          "evidence": "missing",
+          "days_left": 367,
+          "overdue": false
+        },
+        {
+          "id": "DEP-FRIA",
+          "ref": "Art. 27",
+          "due": "2027-12-02",
+          "evidence": "missing",
+          "days_left": 367,
+          "overdue": false
+        }
+      ]
+    },
+    {
+      "id": "UC08",
+      "name": "Briefing assistant",
+      "category": "transparency obligations",
+      "status": "red",
+      "legal_review": false,
+      "reasons": [
+        "No prohibited practice and no Annex III use in the screening answers.",
+        "The system interacts directly with people.",
+        "The system generates synthetic content."
+      ],
+      "missing": [],
+      "actions": [
+        "Close overdue obligations now: TR-INTERACT, TR-MARKING."
+      ],
+      "obligations": [
+        {
+          "id": "TR-INTERACT",
+          "ref": "Art. 50(1)",
+          "due": "2026-08-02",
+          "evidence": "missing",
+          "days_left": -120,
+          "overdue": true
+        },
+        {
+          "id": "TR-MARKING",
+          "ref": "Art. 50(2)",
+          "due": "2026-08-02",
+          "evidence": "missing",
+          "days_left": -120,
+          "overdue": true
+        }
+      ]
+    }
+  ],
+  "literacy": [
+    {
+      "role_group": "Customer advisers",
+      "in_scope": 60,
+      "completed": 52,
+      "coverage": 0.867,
+      "operates_high_risk": false
+    },
+    {
+      "role_group": "Life underwriters",
+      "in_scope": 28,
+      "completed": 26,
+      "coverage": 0.929,
+      "operates_high_risk": true
+    },
+    {
+      "role_group": "Recruiters and hiring managers",
+      "in_scope": 30,
+      "completed": 11,
+      "coverage": 0.367,
+      "operates_high_risk": true
+    },
+    {
+      "role_group": "Payments investigators",
+      "in_scope": 24,
+      "completed": 21,
+      "coverage": 0.875,
+      "operates_high_risk": false
+    }
+  ],
+  "data_issues": []
+}

@@ -1,0 +1,14 @@
+use_case_id,obligation_id,status,evidence_ref
+UC01,TR-INTERACT,done,"Release notes, August 2026"
+UC01,TR-MARKING,done,"Release notes, August 2026"
+UC02,TR-INTERACT,done,"Release notes, August 2026"
+UC02,TR-MARKING,done,"Release notes, August 2026"
+UC04,TR-INTERACT,done,"Release notes, July 2026"
+UC04,TR-MARKING,done,"Release notes, July 2026"
+UC06,TR-INTERACT,done,"Release notes, September 2026"
+UC06,TR-MARKING,done,"Release notes, September 2026"
+UC07,HR-DOC,done,Model file LU-07
+UC07,HR-LOG,done,Model file LU-07
+UC07,HR-OVERSIGHT,done,Model file LU-07
+UC07,DEP-USE,done,Model file LU-07
+UC07,DEP-MONITOR,done,Model file LU-07

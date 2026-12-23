@@ -1,0 +1,132 @@
+{
+  "version": "0.4.0",
+  "runs": {
+    "small-guide": {
+      "cases": 66,
+      "agree": 63,
+      "milder": 1,
+      "cases_fixed_before_the_guide": 24,
+      "agree_on_those": 22,
+      "disagreements": [
+        {
+          "id": "G32",
+          "verdict": "exempt",
+          "got": "outside"
+        },
+        {
+          "id": "H04",
+          "verdict": "outside",
+          "got": "high-risk"
+        },
+        {
+          "id": "H12",
+          "verdict": "outside",
+          "got": "exempt"
+        }
+      ]
+    },
+    "small-v0.2.0": {
+      "cases": 66,
+      "agree": 50,
+      "milder": 10,
+      "cases_fixed_before_the_guide": 24,
+      "agree_on_those": 16,
+      "disagreements": [
+        {
+          "id": "G01",
+          "verdict": "exempt",
+          "got": "outside"
+        },
+        {
+          "id": "G16",
+          "verdict": "exempt",
+          "got": "outside"
+        },
+        {
+          "id": "G17",
+          "verdict": "exempt",
+          "got": "outside"
+        },
+        {
+          "id": "G22",
+          "verdict": "outside",
+          "got": "high-risk"
+        },
+        {
+          "id": "G32",
+          "verdict": "exempt",
+          "got": "outside"
+        },
+        {
+          "id": "G34",
+          "verdict": "outside",
+          "got": "high-risk"
+        },
+        {
+          "id": "G41",
+          "verdict": "exempt",
+          "got": "outside"
+        },
+        {
+          "id": "G42",
+          "verdict": "outside",
+          "got": "high-risk"
+        },
+        {
+          "id": "H02",
+          "verdict": "exempt",
+          "got": "outside"
+        },
+        {
+          "id": "H03",
+          "verdict": "exempt",
+          "got": "high-risk"
+        },
+        {
+          "id": "H04",
+          "verdict": "outside",
+          "got": "high-risk"
+        },
+        {
+          "id": "H14",
+          "verdict": "exempt",
+          "got": "outside"
+        },
+        {
+          "id": "H15",
+          "verdict": "exempt",
+          "got": "outside"
+        },
+        {
+          "id": "H21",
+          "verdict": "exempt",
+          "got": "outside"
+        },
+        {
+          "id": "H22",
+          "verdict": "exempt",
+          "got": "outside"
+        },
+        {
+          "id": "H23",
+          "verdict": "outside",
+          "got": "high-risk"
+        }
+      ]
+    },
+    "strong-v0.2.0": {
+      "cases": 42,
+      "agree": 41,
+      "milder": 0,
+      "cases_fixed_before_the_guide": 0,
+      "agree_on_those": 0,
+      "disagreements": [
+        {
+          "id": "G22",
+          "verdict": "outside",
+          "got": "high-risk"
+        }
+      ]
+    }
+  }
+}

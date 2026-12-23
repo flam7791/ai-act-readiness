@@ -6,7 +6,7 @@ abstract: "AI Act readiness for an AI use-case portfolio: classification proposa
 authors:
   - given-names: Flavio
     family-names: Mericio
-version: 0.3.0
+version: 0.4.0
 date-released: "2026-12-23"
 license: MIT
 repository-code: "https://github.com/flam7791/ai-act-readiness"

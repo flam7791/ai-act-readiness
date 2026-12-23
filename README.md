@@ -2,25 +2,19 @@
 
 [![CI](https://github.com/flam7791/ai-act-readiness/actions/workflows/ci.yml/badge.svg)](https://github.com/flam7791/ai-act-readiness/actions/workflows/ci.yml) [![Licence: MIT](https://img.shields.io/badge/licence-MIT-blue.svg)](LICENSE) ![Python 3.10+](https://img.shields.io/badge/python-3.10%2B-blue.svg)
 
-**An AI Act readiness pack for an executive committee: which AI uses to stop, which obligations
-are already late, what the high-risk programme needs, and where AI literacy falls short.**
+**Which AI uses the EU AI Act bans, which it burdens, and what is already late.**
+
+**[Try it in your browser](https://flam7791.github.io/ai-act-readiness/)**, nothing to install. Chapter 4 of 6 of the [Northwind story](https://github.com/flam7791/governed-ai-platform/tree/main/northwind): one fictional group, eight AI uses, six tools.
+
+**The problem.** A company runs dozens of AI uses, the Act applies in stages, and the people who know what a system does are not the people who know the law.
+
+[![The demo page: a voice-coaching tool is proposed as prohibited, with the reason and the article](docs/img/demo.png)](https://flam7791.github.io/ai-act-readiness/)
+
+**The result.** Plain questions in, a proposed category out, with the reasons, the articles, the duties and their dates. Tested on 66 of the European Commission's own examples: an AI reader using the guide reached the Commission's verdict on 63.
 
 > **Resumen en español.** Un informe de preparación para el Reglamento de IA de la UE dirigido al comité de dirección de una aseguradora: qué usos de la IA hay que detener, qué obligaciones ya están vencidas, qué exige el programa de alto riesgo y dónde falta formación. Cada clasificación muestra las respuestas y los artículos en que se apoya, para que los servicios jurídicos puedan revisarla. Se evalúa con 40 casos redactados a partir del Reglamento; la primera versión superó 26, y ese resultado está publicado junto a la corrección. También se contrasta con 66 ejemplos de las directrices de la Comisión: con la guía para responder al cuestionario, coincide en 63. Son propuestas, no asesoramiento jurídico.
 
-![Decisions for the executive committee and the AI portfolio of the sample insurer](docs/img/example-output.png)
-
-*Rendered from the committed [sample pack](docs/sample-report.md), synthetic data.*
-
-An insurer's AI portfolio runs from underwriting scores to a staff assistant. The AI Act applies
-in stages: prohibitions and AI literacy since February 2025, transparency duties since August
-2026, and high-risk requirements for Annex III uses from December 2027, after the 2026
-amendment. Life and health insurance pricing is named in Annex III. This MVP turns three exports
-(the use-case portfolio with screening answers, an evidence log and literacy coverage) into a pack
-that opens with the decisions the committee owns, and shows for every use case the answers and
-articles each proposal rests on, so counsel can check it.
-
-> Independent portfolio project. Northwind Assurance is fictional and every data row is synthetic.
-> Classifications are proposals for legal review, not legal advice.
+> Independent project. Every organisation in it is fictional and all data is synthetic. Classifications are proposals for legal review, not legal advice.
 
 ## Read it as a product case (about 10 minutes)
 
@@ -37,6 +31,8 @@ articles each proposal rests on, so counsel can check it.
 | How would it run in a pilot? | [OPERATIONS.md](OPERATIONS.md): release gate, monitoring, incident runbook |
 
 ## See it
+
+![Decisions for the executive committee and the AI portfolio of the sample insurer](docs/img/example-output.png)
 
 The [full sample pack](docs/sample-report.md) opens like this:
 
@@ -179,6 +175,4 @@ Intended use, failure modes and oversight are in the [system card](SYSTEM_CARD.m
 
 ## Author
 
-Built by Flavio ([@flam7791](https://github.com/flam7791)), who works on enterprise AI adoption and
-governance and builds AI automation for SMEs. Product artefacts and MVP by the author; the team
-pack is what he would hand to a team taking it to pilot.
+Built by Flavio ([@flam7791](https://github.com/flam7791)). MIT licence.
